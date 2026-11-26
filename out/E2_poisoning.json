@@ -1,0 +1,82 @@
+[
+ {
+  "method": "deeprecoop_fedavg",
+  "rho": 0.2,
+  "poison": true,
+  "n": 10,
+  "pdr": 0.5156774733456437,
+  "pdr_ci": 0.09499825835852041,
+  "energy": 68.09781622819445,
+  "energy_ci": 9.057247045879958
+ },
+ {
+  "method": "deeprecoop_fedavg",
+  "rho": 0.4,
+  "poison": true,
+  "n": 10,
+  "pdr": 0.46944156117477503,
+  "pdr_ci": 0.07321934507017185,
+  "energy": 92.96082468700979,
+  "energy_ci": 11.138880377090597
+ },
+ {
+  "method": "deeprecoop_tw",
+  "rho": 0.2,
+  "poison": true,
+  "n": 10,
+  "pdr": 0.6467105621121065,
+  "pdr_ci": 0.04825045538798026,
+  "energy": 57.02007847038639,
+  "energy_ci": 3.2463367431433108
+ },
+ {
+  "method": "deeprecoop_tw",
+  "rho": 0.4,
+  "poison": true,
+  "n": 10,
+  "pdr": 0.6061898752797462,
+  "pdr_ci": 0.04467627665745302,
+  "energy": 78.86702581599988,
+  "energy_ci": 5.594500167493935
+ },
+ {
+  "method": "deeprecoop_fedavg",
+  "rho": 0.2,
+  "poison": false,
+  "n": 10,
+  "pdr": 0.6463401923361068,
+  "pdr_ci": 0.05218333919774513,
+  "energy": 57.40399415362059,
+  "energy_ci": 4.406910865088472
+ },
+ {
+  "method": "deeprecoop_fedavg",
+  "rho": 0.4,
+  "poison": false,
+  "n": 10,
+  "pdr": 0.6082971961677763,
+  "pdr_ci": 0.04804761931632256,
+  "energy": 78.72725554589293,
+  "energy_ci": 5.250444546917265
+ },
+ {
+  "method": "deeprecoop_tw",
+  "rho": 0.2,
+  "poison": false,
+  "n": 10,
+  "pdr": 0.6447483750979008,
+  "pdr_ci": 0.050049016412929734,
+  "energy": 57.725034342889195,
+  "energy_ci": 3.601862591631361
+ },
+ {
+  "method": "deeprecoop_tw",
+  "rho": 0.4,
+  "poison": false,
+  "n": 10,
+  "pdr": 0.6163315210282458,
+  "pdr_ci": 0.04566932767595789,
+  "energy": 77.77710159588592,
+  "energy_ci": 4.0549171949454115
+ }
+]
