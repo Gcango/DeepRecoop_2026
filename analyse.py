@@ -83,8 +83,9 @@ def line_fig(metric, ylabel, fname, methods, logy=False):
         if not pts:
             continue
         x, y, h = map(np.array, zip(*pts))
-        ax.plot(100 * x, y, color=CMAP[m], marker=MMAP[m], ms=5, lw=1.6, label=LABEL[m])
-        ax.fill_between(100 * x, y - h, y + h, color=CMAP[m], alpha=0.07, lw=0)
+        off = (methods.index(m) - (len(methods) - 1) / 2) * 0.6
+        ax.errorbar(100 * x + off, y, yerr=h, color=CMAP[m], marker=MMAP[m], ms=5, lw=1.6,
+                    capsize=2, elinewidth=0.8, label=LABEL[m])
     ax.set_xlabel("Misbehaving ground nodes (%)")
     ax.set_ylabel(ylabel)
     if logy:
@@ -110,8 +111,10 @@ for m in ["dqn_notrust", "deeprecoop_local", "deeprecoop_fedavg", "deeprecoop_tw
     A = np.array([[e["pdr"] for e in r["episodes"]] for r in rs])
     mu = A.mean(0); h = stats.t.ppf(0.975, len(A) - 1) * A.std(0, ddof=1) / np.sqrt(len(A)) if len(A) > 1 else 0 * mu
     x = np.arange(1, A.shape[1] + 1)
-    ax.plot(x, mu, color=CMAP[m], marker=MMAP[m], ms=4, lw=1.6, label=LABEL[m])
-    ax.fill_between(x, mu - h, mu + h, color=CMAP[m], alpha=0.07, lw=0)
+    LC = ["dqn_notrust", "deeprecoop_local", "deeprecoop_fedavg", "deeprecoop_tw", "beta_rep"]
+    off = (LC.index(m) - 2) * 0.06
+    ax.errorbar(x + off, mu, yerr=h, color=CMAP[m], marker=MMAP[m], ms=4, lw=1.6,
+                capsize=2, elinewidth=0.8, label=LABEL[m])
 ax.axvline(5.5, color="#999999", lw=0.8, ls="--")
 ax.text(5.6, ax.get_ylim()[1] - 0.02, "evaluation", fontsize=7, color="#666666")
 ax.set_xlabel("Episode")
@@ -206,8 +209,10 @@ if e3s:
         if not pts:
             continue
         x, y, h = map(np.array, zip(*pts))
-        ax.plot(x, y, color=CMAP[m], marker=MMAP[m], ms=5, lw=1.6, label=LABEL[m])
-        ax.fill_between(x, y - h, y + h, color=CMAP[m], alpha=0.15, lw=0)
+        E3M = ["greedy", "beta_rep", "deeprecoop_local", "deeprecoop_tw"]
+        off = (E3M.index(m) - 1.5) * 0.06
+        ax.errorbar(x + off, y, yerr=h, color=CMAP[m], marker=MMAP[m], ms=5, lw=1.6,
+                    capsize=2, elinewidth=0.8, label=LABEL[m])
     ax.set_xlabel("Number of UAVs"); ax.set_ylabel("Packet delivery ratio")
     ax.set_xticks([1, 2, 3, 4]); ax.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
     fig.tight_layout(); fig.savefig(f"{OUT}/fig8_uavs.png", dpi=300); plt.close(fig)
